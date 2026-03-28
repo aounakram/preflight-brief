@@ -262,7 +262,7 @@ export default function App() {
 
     // Fetch METAR
     try {
-      const res = await fetch('https://aviationweather.gov/api/data/metar?ids=KMGJ&format=json')
+      const res = await fetch('/api/metar')
       const data = await res.json()
       if (data && data.length > 0) {
         setMetar(parseMetar(data[0]))
@@ -273,7 +273,7 @@ export default function App() {
 
     // Fetch TAF from KSWF
     try {
-      const res = await fetch('https://aviationweather.gov/api/data/taf?ids=KSWF&format=json')
+      const res = await fetch('/api/taf')
       const data = await res.json()
       if (data && data.length > 0) {
         setTaf(data[0])
@@ -285,7 +285,7 @@ export default function App() {
 
     // Fetch Winds Aloft
     try {
-      const res = await fetch('https://aviationweather.gov/api/data/windtemp?region=bos&level=low&fcst=06')
+      const res = await fetch('/api/winds')
       const text = await res.text()
       setWindsAloft(text)
     } catch (e) {
@@ -294,7 +294,7 @@ export default function App() {
 
     // Fetch NOTAMs via FAA API
     try {
-      const res = await fetch('https://external-api.faa.gov/notamapi/v1/notams?icaoLocation=KMGJ&notamType=N&pageSize=20', {
+      const res = await fetch('/api/notams', {
         headers: { 'Accept': 'application/json' }
       })
       if (res.ok) {
