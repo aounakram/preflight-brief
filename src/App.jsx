@@ -579,7 +579,12 @@ export default function App() {
               </div>
             ))
           ) : (
-            <div className="notam-empty">No active NOTAMs or API unavailable</div>
+            <div className="notam-empty">
+              FAA NOTAM API requires registration.
+              <a href="https://notams.aim.faa.gov/notamSearch/nsapp.html#/details?designatorCode=KMGJ" target="_blank" rel="noopener noreferrer" style={{display:'block', marginTop:'8px', color:'#60a5fa'}}>
+                View KMGJ NOTAMs on FAA →
+              </a>
+            </div>
           )}
         </div>
       </div>
